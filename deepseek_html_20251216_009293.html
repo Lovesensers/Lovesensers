@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Знайомства 18+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff2e63, #ff7a8a, #ff2e63);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow: hidden;
+            position: relative;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Фонове зображення */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/2232/2232019.png');
+            background-size: 280px;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.08;
+            z-index: 0;
+        }
+        
+        /* Верхня частина з написом і стрілкою */
+        .top-section {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            width: 100%;
+        }
+        
+        /* Верхній напис Click🔥 */
+        .top-title {
+            font-size: 42px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 
+                0 0 10px #ff0000,
+                0 0 20px #ff6600,
+                0 0 30px #ff9900,
+                3px 3px 0 rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            animation: title-pulse 1.5s infinite alternate;
+            text-align: center;
+            white-space: nowrap;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes title-pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 
+                    0 0 10px #ff0000,
+                    0 0 20px #ff6600,
+                    0 0 30px #ff9900,
+                    3px 3px 0 rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                transform: scale(1.05);
+                text-shadow: 
+                    0 0 15px #ff0000,
+                    0 0 25px #ff6600,
+                    0 0 35px #ff9900,
+                    3px 3px 5px rgba(0, 0, 0, 0.4);
+            }
+        }
+        
+        /* Вогонь в написі */
+        .fire {
+            display: inline-block;
+            animation: fire-burn 0.8s infinite alternate;
+        }
+        
+        @keyframes fire-burn {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                transform: scale(1.2) rotate(5deg);
+            }
+        }
+        
+        /* Анімована стрілка під написом */
+        .arrow-down {
+            width: 60px;
+            height: 60px;
+            animation: bounce-down 1.5s infinite ease-in-out;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        }
+        
+        .arrow-down svg {
+            width: 100%;
+            height: 100%;
+            fill: white;
+        }
+        
+        @keyframes bounce-down {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(15px);
+            }
+        }
+        
+        /* Анімація рукавиці */
+        .glove {
+            position: absolute;
+            top: 15%;
+            left: 5%;
+            z-index: 100;
+            animation: pointing 2.5s infinite ease-in-out;
+            filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.3));
+        }
+        
+        .glove svg {
+            width: 70px;
+            height: 70px;
+            fill: #ff4081;
+            transform: rotate(-30deg);
+        }
+        
+        @keyframes pointing {
+            0%, 100% {
+                transform: translateX(0) translateY(0) rotate(-30deg);
+            }
+            50% {
+                transform: translateX(25px) translateY(10px) rotate(-20deg);
+            }
+        }
+        
+        /* Центральний контейнер */
+        .container {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 50;
+            margin-top: 30px;
+        }
+        
+        /* Кнопка з сердцем */
+        .heart-btn {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff2e63, #ff0040);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                0 20px 40px rgba(255, 46, 99, 0.4),
+                0 0 0 15px rgba(255, 255, 255, 0.1),
+                0 0 0 30px rgba(255, 255, 255, 0.05),
+                inset 0 -10px 20px rgba(0, 0, 0, 0.2),
+                inset 0 10px 20px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: pulse-glow 2s infinite alternate;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .heart-btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                0 10px 20px rgba(255, 46, 99, 0.4),
+                0 0 0 10px rgba(255, 255, 255, 0.1),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 
+                    0 20px 40px rgba(255, 46, 99, 0.4),
+                    0 0 0 15px rgba(255, 255, 255, 0.1),
+                    0 0 0 30px rgba(255, 255, 255, 0.05),
+                    inset 0 -10px 20px rgba(0, 0, 0, 0.2),
+                    inset 0 10px 20px rgba(255, 255, 255, 0.3);
+            }
+            100% {
+                box-shadow: 
+                    0 25px 50px rgba(255, 46, 99, 0.6),
+                    0 0 0 18px rgba(255, 255, 255, 0.15),
+                    0 0 0 35px rgba(255, 255, 255, 0.08),
+                    inset 0 -10px 20px rgba(0, 0, 0, 0.2),
+                    inset 0 10px 20px rgba(255, 255, 255, 0.4);
+            }
+        }
+        
+        /* Анімація серця всередині кнопки */
+        .heart {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: white;
+            border-radius: 50px 50px 0 0;
+        }
+        
+        .heart::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10% {
+                transform: scale(1.1);
+            }
+            20% {
+                transform: scale(1.15);
+            }
+            30% {
+                transform: scale(1.1);
+            }
+            40% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            60% {
+                transform: scale(1.1);
+            }
+        }
+        
+        /* Ефект при кліку */
+        .click-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        /* Анімовані об'єкти на фоні */
+        .background-objects {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Знак 18+ */
+        .age-restriction {
+            position: absolute;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff0000, #ff6600);
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotate-age 8s infinite linear;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+            border: 3px solid white;
+        }
+        
+        .age-18 {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .age-18::after {
+            content: "+";
+            position: absolute;
+            right: -8px;
+            bottom: -5px;
+            font-size: 16px;
+        }
+        
+        @keyframes rotate-age {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(30vh) rotate(90deg);
+            }
+            50% {
+                transform: translateY(60vh) rotate(180deg);
+            }
+            75% {
+                transform: translateY(30vh) rotate(270deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        /* Символи статей */
+        .gender-symbol {
+            position: absolute;
+            font-size: 28px;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float-gender 6s infinite ease-in-out;
+        }
+        
+        .male {
+            color: #4a90e2;
+            background: rgba(74, 144, 226, 0.2);
+            border: 2px solid #4a90e2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+        }
+        
+        .female {
+            color: #ff4081;
+            background: rgba(255, 64, 129, 0.2);
+            border: 2px solid #ff4081;
+            box-shadow: 0 0 20px rgba(255, 64, 129, 0.5);
+        }
+        
+        @keyframes float-gender {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-20px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(10px) rotate(240deg);
+            }
+        }
+        
+        /* Еротичні анімації */
+        .kiss {
+            position: absolute;
+            font-size: 30px;
+            animation: kiss-float 7s infinite linear;
+        }
+        
+        @keyframes kiss-float {
+            0% {
+                transform: translateX(-50px) translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 50px)) translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Сердечка різних розмірів */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 64, 129, 0.7);
+            animation: float-hearts 10s infinite linear;
+            filter: drop-shadow(0 0 5px rgba(255, 64, 129, 0.5));
+        }
+        
+        @keyframes float-hearts {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Презервативи */
+        .condom {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to bottom, #ffcc00, #ff9900);
+            border-radius: 20px 20px 5px 5px;
+            animation: condom-float 9s infinite linear;
+            transform: rotate(45deg);
+            opacity: 0.7;
+        }
+        
+        .condom::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 15px;
+            background: #ffcc00;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        @keyframes condom-float {
+            0% {
+                transform: translateX(100vw) translateY(0) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateX(-100px) translateY(80vh) rotate(405deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Вібратори */
+        .vibrator {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(to bottom, #cc66ff, #9933cc);
+            border-radius: 25px;
+            animation: vibrator-float 11s infinite linear;
+            opacity: 0.6;
+        }
+        
+        .vibrator::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 10px;
+            background: #6600cc;
+            border-radius: 5px;
+        }
+        
+        .vibrator::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            background: #ff66cc;
+            border-radius: 5px;
+        }
+        
+        @keyframes vibrator-float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(80vw) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Губна помада */
+        .lipstick {
+            position: absolute;
+            width: 30px;
+            height: 70px;
+            background: linear-gradient(to bottom, #ff0066, #cc0052);
+            border-radius: 5px;
+            animation: lipstick-float 8s infinite linear;
+            opacity: 0.7;
+        }
+        
+        .lipstick::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #ff3399;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        @keyframes lipstick-float {
+            0% {
+                transform: translateX(-50px) translateY(-50px) rotate(-45deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateX(calc(100vw + 50px)) translateY(calc(100vh + 50px)) rotate(315deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Мобільні іконки внизу */
+        .mobile-icons {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+            opacity: 0.7;
+            z-index: 60;
+        }
+        
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        .icon:nth-child(1) { animation-delay: 0s; }
+        .icon:nth-child(2) { animation-delay: 0.5s; }
+        .icon:nth-child(3) { animation-delay: 1s; }
+        
+        .icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        /* Пульсуючі круги навколо кнопки */
+        .pulse-ring {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: ring-pulse 3s infinite linear;
+            pointer-events: none;
+        }
+        
+        .pulse-ring:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .pulse-ring:nth-child(3) {
+            animation-delay: 2s;
+        }
+        
+        @keyframes ring-pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* Для дуже маленьких екранів */
+        @media (max-height: 700px) {
+            .top-section {
+                top: 5%;
+            }
+            
+            .top-title {
+                font-size: 36px;
+                margin-bottom: 5px;
+            }
+            
+            .arrow-down {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .mobile-icons {
+                bottom: 15px;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .top-section {
+                top: 3%;
+            }
+            
+            .top-title {
+                font-size: 32px;
+            }
+            
+            .arrow-down {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .heart-btn {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .heart {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .heart::before,
+            .heart::after {
+                width: 40px;
+                height: 64px;
+            }
+            
+            .glove {
+                top: 10%;
+            }
+            
+            .glove svg {
+                width: 50px;
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .top-title {
+                font-size: 30px;
+            }
+            
+            .heart-btn {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .heart {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .arrow-down {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        /* Стиль для завантажувача */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .loader.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .loader-content {
+            color: white;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ff4081;
+            border-top: 5px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Завантажувач -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <div>Перехід на сайт...</div>
+        </div>
+    </div>
+    
+    <!-- Верхня частина з написом і стрілкою -->
+    <div class="top-section">
+        <div class="top-title">
+            Click<span class="fire">🔥</span>
+        </div>
+        <div class="arrow-down">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2a1 1 0 0 1 1 1v15.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 1 1 1.414-1.414L11 18.586V3a1 1 0 0 1 1-1z"/>
+            </svg>
+        </div>
+    </div>
+    
+    <!-- Рукавиця, що вказує на кнопку -->
+    <div class="glove">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 1.5C8.96243 1.5 6.5 3.96243 6.5 7V10.5H5C3.61929 10.5 2.5 11.6193 2.5 13V19C2.5 20.3807 3.61929 21.5 5 21.5H19C20.3807 21.5 21.5 20.3807 21.5 19V13C21.5 11.6193 20.3807 10.5 19 10.5H17.5V7C17.5 3.96243 15.0376 1.5 12 1.5Z"/>
+        </svg>
+    </div>
+    
+    <!-- Анімовані об'єкти на фоні -->
+    <div class="background-objects" id="backgroundObjects">
+        <!-- Знаки 18+ -->
+        <div class="age-restriction" style="top: 10%; left: 10%;">
+            <div class="age-18">18</div>
+        </div>
+        <div class="age-restriction" style="top: 70%; right: 10%; animation-delay: -4s;">
+            <div class="age-18">18</div>
+        </div>
+        
+        <!-- Символи статей -->
+        <div class="gender-symbol male" style="top: 20%; right: 15%; animation-delay: -1s;">♂</div>
+        <div class="gender-symbol female" style="top: 60%; left: 20%; animation-delay: -2s;">♀</div>
+        <div class="gender-symbol male" style="top: 80%; left: 10%; animation-delay: -3s;">♂</div>
+        <div class="gender-symbol female" style="top: 30%; right: 5%; animation-delay: -4s;">♀</div>
+        
+        <!-- Поцілунки -->
+        <div class="kiss" style="font-size: 40px; color: #ff0066;">💋</div>
+        <div class="kiss" style="font-size: 35px; color: #ff3399; animation-delay: -2s;">💋</div>
+        <div class="kiss" style="font-size: 30px; color: #ff66b2; animation-delay: -4s;">💋</div>
+        
+        <!-- Сердечка -->
+        <div class="floating-heart" style="font-size: 25px; animation-delay: -1s;">❤️</div>
+        <div class="floating-heart" style="font-size: 30px; animation-delay: -3s;">❤️</div>
+        <div class="floating-heart" style="font-size: 20px; animation-delay: -5s;">❤️</div>
+        
+        <!-- Презервативи -->
+        <div class="condom" style="top: 15%; left: 5%;"></div>
+        <div class="condom" style="top: 85%; right: 15%; animation-delay: -3s;"></div>
+        
+        <!-- Вібратори -->
+        <div class="vibrator" style="top: 40%; left: 5%;"></div>
+        <div class="vibrator" style="top: 10%; right: 20%; animation-delay: -4s;"></div>
+        
+        <!-- Губна помада -->
+        <div class="lipstick" style="top: 75%; right: 5%;"></div>
+        <div class="lipstick" style="top: 25%; left: 15%; animation-delay: -2s;"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Пульсуючі кільця -->
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        
+        <!-- Головна кнопка з серцем - тепер з посиланням -->
+        <button class="heart-btn" id="heartButton">
+            <div class="heart"></div>
+            <div class="click-effect" id="clickEffect"></div>
+        </button>
+    </div>
+    
+    <!-- Мобільні іконки внизу -->
+    <div class="mobile-icons">
+        <div class="icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+        <div class="icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+        </div>
+        <div class="icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // Ефект при кліку на кнопку
+        const heartButton = document.getElementById('heartButton');
+        const clickEffect = document.getElementById('clickEffect');
+        const backgroundObjects = document.getElementById('backgroundObjects');
+        const arrowDown = document.querySelector('.arrow-down');
+        const loader = document.getElementById('loader');
+        
+        // Посилання для переадресації
+        const redirectUrl = 'https://tone.affomelody.com/click?pid=119207&offer_id=25';
+        
+        // Функція для переадресації
+        function redirectToSite() {
+            // Показуємо завантажувач
+            loader.classList.add('show');
+            
+            // Створюємо ефект кліку
+            clickEffect.style.background = 'radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%)';
+            clickEffect.style.opacity = '1';
+            clickEffect.style.transition = 'none';
+            
+            // Анімація серця при натисканні
+            heartButton.style.animation = 'none';
+            
+            // Спливаючі сердечка
+            createHearts(15);
+            
+            // Додаємо додаткові об'єкти на фон
+            createMoreObjects();
+            
+            // Анімація стрілки при кліку
+            arrowDown.style.animation = 'none';
+            setTimeout(() => {
+                arrowDown.style.animation = 'bounce-down 1.5s infinite ease-in-out';
+            }, 100);
+            
+            // Імітація вібрації (для мобільних пристроїв)
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 100, 50, 100, 50]);
+            }
+            
+            // Затримка перед перенаправленням (для кращого UX)
+            setTimeout(() => {
+                // Відкриваємо посилання в новій вкладці
+                window.open(redirectUrl, '_blank');
+                
+                // Або перенаправляємо в поточній вкладці (розкоментуйте, якщо потрібно)
+                // window.location.href = redirectUrl;
+                
+                // Ховаємо завантажувач через 2 секунди (на випадок якщо перенаправлення не спрацювало)
+                setTimeout(() => {
+                    loader.classList.remove('show');
+                    heartButton.style.animation = 'pulse-glow 2s infinite alternate';
+                    clickEffect.style.opacity = '0';
+                    clickEffect.style.transition = 'opacity 0.5s ease';
+                }, 2000);
+            }, 800);
+        }
+        
+        // Обробник для мобільних пристроїв
+        heartButton.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            redirectToSite();
+        });
+        
+        // Обробник для комп'ютерів
+        heartButton.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            redirectToSite();
+        });
+        
+        // Також додамо обробник click на всяк випадок
+        heartButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            redirectToSite();
+        });
+        
+        // Функція для створення спливаючих сердечок
+        function createHearts(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'fixed';
+                    heart.style.width = '20px';
+                    heart.style.height = '20px';
+                    heart.style.background = 'white';
+                    heart.style.clipPath = 'path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z")';
+                    heart.style.left = Math.random() * 80 + 10 + 'vw';
+                    heart.style.bottom = '20px';
+                    heart.style.opacity = '0.9';
+                    heart.style.zIndex = '1000';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.transform = 'scale(0)';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Анімація спливання
+                    const duration = Math.random() * 2 + 1;
+                    const horizontalMove = Math.random() * 60 - 30;
+                    
+                    heart.animate([
+                        { transform: 'scale(0) translateY(0) translateX(0)', opacity: 0.9 },
+                        { transform: 'scale(1) translateY(0) translateX(0)', opacity: 1 },
+                        { transform: `scale(0.5) translateY(-80vh) translateX(${horizontalMove}px)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Видалення після анімації
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            document.body.removeChild(heart);
+                        }
+                    }, duration * 1000);
+                }, i * 100);
+            }
+        }
+        
+        // Функція для створення додаткових об'єктів на фоні
+        function createMoreObjects() {
+            // Додаткові поцілунки
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.innerHTML = '💋';
+                    kiss.style.position = 'fixed';
+                    kiss.style.fontSize = Math.random() * 20 + 25 + 'px';
+                    kiss.style.color = i === 0 ? '#ff0066' : i === 1 ? '#ff3399' : '#ff66b2';
+                    kiss.style.left = '-50px';
+                    kiss.style.top = Math.random() * 80 + 10 + 'vh';
+                    kiss.style.zIndex = '1';
+                    kiss.style.opacity = '0.8';
+                    kiss.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(kiss);
+                    
+                    // Анімація
+                    const duration = Math.random() * 3 + 4;
+                    kiss.animate([
+                        { transform: 'translateX(-50px) translateY(0) rotate(0deg)', opacity: 0 },
+                        { transform: 'translateX(50px) translateY(-20px) rotate(90deg)', opacity: 0.8 },
+                        { transform: `translateX(calc(100vw + 50px)) translateY(-40px) rotate(360deg)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'linear'
+                    });
+                    
+                    // Видалення
+                    setTimeout(() => {
+                        if (kiss.parentNode) {
+                            document.body.removeChild(kiss);
+                        }
+                    }, duration * 1000);
+                }, i * 300);
+            }
+            
+            // Додаткові символи статей
+            for (let i = 0; i < 2; i++) {
+                setTimeout(() => {
+                    const symbol = document.createElement('div');
+                    symbol.className = i === 0 ? 'gender-symbol male' : 'gender-symbol female';
+                    symbol.textContent = i === 0 ? '♂' : '♀';
+                    symbol.style.position = 'fixed';
+                    symbol.style.left = Math.random() * 80 + 10 + 'vw';
+                    symbol.style.top = Math.random() * 80 + 10 + 'vh';
+                    symbol.style.animation = 'float-gender 5s infinite ease-in-out';
+                    symbol.style.zIndex = '1';
+                    
+                    backgroundObjects.appendChild(symbol);
+                    
+                    // Видалення через 10 секунд
+                    setTimeout(() => {
+                        if (symbol.parentNode) {
+                            backgroundObjects.removeChild(symbol);
+                        }
+                    }, 10000);
+                }, i * 500);
+            }
+        }
+        
+        // Автоматичні сердечка при завантаженні
+        setTimeout(() => {
+            createHearts(3);
+        }, 1000);
+        
+        // Автоматичне додавання об'єктів кожні 5 секунд
+        setInterval(() => {
+            createMoreObjects();
+        }, 5000);
+        
+        // Зміна стрілки на руку кожні 10 секунд
+        setInterval(() => {
+            const arrowSvg = arrowDown.querySelector('svg');
+            const isArrow = arrowSvg.innerHTML.includes('M12 2a1');
+            
+            if (isArrow) {
+                // Змінюємо на руку
+                arrowSvg.innerHTML = '<path d="M12 2a1 1 0 0 1 1 1v15.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 1 1 1.414-1.414L11 18.586V3a1 1 0 0 1 1-1z"/>';
+            } else {
+                // Повертаємо стрілку
+                arrowSvg.innerHTML = '<path d="M12 2a1 1 0 0 1 1 1v15.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 1 1 1.414-1.414L11 18.586V3a1 1 0 0 1 1-1z"/>';
+            }
+        }, 10000);
+        
+        // Додатково: можливість кліку на рукавицю також
+        document.querySelector('.glove').addEventListener('click', function() {
+            // Рукавиця також веде на посилання
+            redirectToSite();
+        });
+        
+        // Додатково: можливість кліку на стрілку
+        document.querySelector('.arrow-down').addEventListener('click', function() {
+            // Стрілка також веде на посилання
+            redirectToSite();
+        });
+    </script>
+</body>
+</html>
